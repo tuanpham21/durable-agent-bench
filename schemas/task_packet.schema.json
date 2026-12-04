@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/durable-agent-bench/schemas/task_packet.schema.json",
+  "title": "Durable Task Packet",
+  "description": "Single-writer durable state contract decoupling persistent task requirements and executed verification evidence from transient LLM context windows.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "packet_id",
+    "revision",
+    "objective",
+    "requirements",
+    "evidence_ledger",
+    "compaction_checkpoints"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "packet_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonically increasing single-writer revision counter."
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "statement", "status"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "statement": { "type": "string", "minLength": 1 },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "in_progress", "verified", "blocked"]
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["must", "should", "optional"],
+            "default": "must"
+          }
+        }
+      }
+    },
+    "evidence_ledger": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["requirement_id", "check_name", "exit_code", "verifier_role"],
+        "properties": {
+          "requirement_id": { "type": "string", "minLength": 1 },
+          "check_name": { "type": "string", "minLength": 1 },
+          "exit_code": { "type": "integer" },
+          "artifact_digest": { "type": "string" },
+          "verifier_role": {
+            "type": "string",
+            "enum": ["primary_worker", "isolated_disprover", "deterministic_harness"]
+          },
+          "recorded_revision": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "compaction_checkpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["checkpoint_id", "revision", "retained_requirement_ids"],
+        "properties": {
+          "checkpoint_id": { "type": "string", "minLength": 1 },
+          "revision": { "type": "integer", "minimum": 1 },
+          "retained_requirement_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

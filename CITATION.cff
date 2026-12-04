@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "durable-agent-bench: Evaluation Harness for Durable Execution, Evidence-Gated Verification, and Anti-Accretion in Long-Horizon AI Agents"
+message: "If you use this benchmark suite or task-packet specification in your research, please cite it as below."
+type: software
+authors:
+  - family-names: "Pham"
+    given-names: "Tuan"
+    affiliation: "FUNiX Online University (FPT Education)"
+version: "0.1.0"
+date-released: "2026-12-05"
+license: "Apache-2.0"
+keywords:
+  - "ai-agents"
+  - "durable-execution"
+  - "multi-agent-verification"
+  - "context-compaction"
+  - "software-engineering-benchmarks"
+  - "anti-accretion"

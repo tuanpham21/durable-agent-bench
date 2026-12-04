@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "durable-agent-bench"
+version = "0.1.0"
+description = "Reproducible evaluation harness for durable context retention, evidence-gated multi-agent verification, and AST anti-accretion metrics in long-horizon AI agents."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Tuan Pham" }
+]
+keywords = ["ai-agents", "benchmark", "durable-execution", "verification", "software-engineering"]
+
+[project.scripts]
+durable-agent-bench = "durable_agent_bench.benchmark:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
